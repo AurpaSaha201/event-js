@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comment</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+
+<body>
+  <div class="container">
+    <img src="image.jpg" class="post-image">
+
+    <div class="accordion">
+      <button class="accordion-btn"> About Picture</button>
+      <div class="accordion-content">image collection.</div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn"> More Information</button>
+      <div class="accordion-content">Add comments.</div>
+    </div>
+    <div class="accordion">
+      <button class="accordion-btn"> More Box</button>
+      <div class="accordion-content">edit comments</div>
+    </div>
+    <div class="accordion">
+      <button class="accordion-btn"> Information</button>
+      <div class="accordion-content">delete comments.</div>
+    </div>
+    <div class="accordion">
+      <button class="accordion-btn"> Information</button>
+      <div class="accordion-content">delete comments.</div>
+    </div>
+
+    <div class="comment-box">
+      <input type="text" id="commentInput" placeholder="Write a comment">
+    <button onclick="addComment()"> Post</button>
+    </div>
+      <div id="commentList"></div>
+      </div>
+
+      <div class="modal" id="editModal">
+        <div class="modal-box">
+        <h2>Edit Comment</h2>
+      <input type="text" id="editInput">
+      <div class="modal-buttons">
+
+      <button id="saveBtn">Save </button>
+      <button id="cancelBtn"> Cancel</button>
+      </div></div>
+
+
+  <script>
+
+    let accordionBtns=document.querySelectorAll(".accordion-btn");
+    accordionBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+    let content=btn.nextElementSibling;
+    accordionBtns.forEach(function(otherBtn){
+    let otherContent=otherBtn.nextElementSibling;
+    if(otherBtn!==btn){
+        otherContent.style.display="none";
+      }
+    });
+    if(content.style.display==="block"){
+      content.style.display="none";
+    }
+    else{
+      content.style.display="block";
+    }
+  });
+});
+
+
+    let editModal=document.getElementById("editModal");
+    let editInput=document.getElementById("editInput");
+    let saveBtn=document.getElementById("saveBtn");
+    let cancelBtn=document.getElementById("cancelBtn");
+    let currentText=null;
+
+    saveBtn.addEventListener("click",function(){
+      if(editInput.value.trim()!==""){
+        currentText.innerText=editInput.value;
+        editModal.style.display="none";
+      }
+
+    });
+
+    cancelBtn.addEventListener("click",function(){
+      editModal.style.display="none";
+    });
+
+    function addComment(){
+      let input=document.getElementById("commentInput");
+      let commentText=input.value;
+      if(commentText==""){
+        alert("Write a comment");
+        return;
+      }
+
+      let commentList=document.getElementById("commentList");
+      let commentDiv=document.createElement("div");
+      commentDiv.classList.add("comment");
+
+      commentDiv.innerHTML=`<div class="top">
+        <span class="text">${commentText}</span>
+      <div class="actions">
+        <button class="edit">Edit</button>
+        <button class="delete">Delete</button>
+      </div></div>`;
+        commentList.append(commentDiv);
+        input.value="";
+
+        let deleteBtn=commentDiv.querySelector(".delete");
+        deleteBtn.addEventListener("click",function(){
+        commentDiv.remove();
+      });
+
+     let editBtn=commentDiv.querySelector(".edit");
+      editBtn.addEventListener("click",function(){
+       currentText=commentDiv.querySelector(".text");
+        editInput.value=currentText.innerText;
+        editModal.style.display="flex";
+
+      });
+    }
+
+  </script>
+
+</body>
+</html>
